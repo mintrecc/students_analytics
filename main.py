@@ -1,0 +1,17 @@
+from analysis.statistics import average_mark_student, average_mark_by_group, students_above_average
+from parser.student_parser import parse_student
+from reader.file_reader import read_file
+
+def main():
+    file_path = 'data/grades.csv'
+    students_list = []
+    for line in read_file(file_path):
+        students_data = parse_student(line)
+        students_list.append(students_data)
+    print(students_list)
+    average_mark_student(students_list)
+    average_mark_by_group(students_list)
+    students_above_average(students_list)
+
+if __name__ == '__main__':
+    main()
